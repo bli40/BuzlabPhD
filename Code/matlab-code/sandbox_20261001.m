@@ -327,12 +327,19 @@ x = [rw_DA_CA3.window, fliplr(rw_DA_CA3.window)];
 y = [rw_DA_CA3.avg + rw_DA_CA3.sem, fliplr(rw_DA_CA3.avg - rw_DA_CA3.sem)];
 patch(x,y,cola(e,:),'FaceAlpha', 0.5,'EdgeColor','none','HandleVisibility','off');
 
-legend('FontSize',12,'Location','northwest');
-xlabel('time relative to poke (s)','FontSize',20);
-ylabel('dF / F', 'FontSize',20);
-title('Dopaminergic Response to Rewarded Poke', 'FontSize',16);
-set(gca,'TitleHorizontalAlignment','left');
+ax = gca;
+ax.FontSize = 20;
+ax.LineWidth = 2;
+legend('FontSize',16,'Location','northwest');
+xlabel('time relative to poke (s)','FontSize',25);
+ylabel('\DeltaF/F', 'FontSize',25);
+title('Reward', 'FontSize',20);
+set(ax,'TitleHorizontalAlignment','left');
 xline(0, '--r', 'HandleVisibility', 'off');
+ylim([-0.2 0.6]);
+xlim([-3 3]);
+yticks([-0.2 0 0.5])
+
 
 subplot(1,2,2); cla; hold on;
 colb = lines(4);
@@ -357,15 +364,20 @@ x = [om_DA_CA3.window, fliplr(om_DA_CA3.window)];
 y = [om_DA_CA3.avg + om_DA_CA3.sem, fliplr(om_DA_CA3.avg - om_DA_CA3.sem)];
 patch(x,y,colb(e,:),'FaceAlpha', 0.5,'EdgeColor','none','HandleVisibility','off');
 
-legend('FontSize',12,'Location','northwest');
-xlabel('time relative to poke (s)','FontSize',20);
-ylabel('dF / F', 'FontSize',20);
-title('Dopaminergic Response to Unrewarded Poke', 'FontSize',16);
-set(gca,'TitleHorizontalAlignment','left');
+ax = gca;
+ax.FontSize = 20;
+ax.LineWidth = 2;
+legend('FontSize',16,'Location','northwest');
+xlabel('time relative to poke (s)','FontSize',25);
+ylabel('\DeltaF/F', 'FontSize',25);
+title('Omission', 'FontSize',20);
+set(ax,'TitleHorizontalAlignment','left');
 xline(0, '--r', 'HandleVisibility', 'off');
+ylim([-0.2 0.6]);
+xlim([-3 3]);
+yticks([-0.2 0 0.5])
 
-linkaxes()
-%% acetylcholine responses
+%% acetylcholine
 figure(89); clf; hold on;
 
 subplot(1,2,1); cla; hold on;
@@ -391,12 +403,18 @@ x = [rw_ACh_CA3.window, fliplr(rw_ACh_CA3.window)];
 y = [rw_ACh_CA3.avg + rw_ACh_CA3.sem, fliplr(rw_ACh_CA3.avg - rw_ACh_CA3.sem)];
 patch(x,y,cola(e,:),'FaceAlpha', 0.5,'EdgeColor','none','HandleVisibility','off');
 
-legend('FontSize',12,'Location','northwest');
-xlabel('time relative to poke (s)','FontSize',20);
-ylabel('dF / F', 'FontSize',20);
-title('Cholinergic Response to Rewarded Poke', 'FontSize',16);
-set(gca,'TitleHorizontalAlignment','left');
+ax = gca;
+ax.FontSize = 20;
+ax.LineWidth = 2;
+legend('FontSize',16,'Location','northwest');
+xlabel('time relative to poke (s)','FontSize',25);
+ylabel('\DeltaF/F', 'FontSize',25);
+title('Reward', 'FontSize',20);
+set(ax,'TitleHorizontalAlignment','left');
 xline(0, '--r', 'HandleVisibility', 'off');
+% ylim([-0.2 0.6]);
+xlim([-3 3]);
+yticks([-0.5 0 0.5])
 
 subplot(1,2,2); cla; hold on;
 colb = lines(4);
@@ -421,12 +439,18 @@ x = [om_ACh_CA3.window, fliplr(om_ACh_CA3.window)];
 y = [om_ACh_CA3.avg + om_ACh_CA3.sem, fliplr(om_ACh_CA3.avg - om_ACh_CA3.sem)];
 patch(x,y,colb(e,:),'FaceAlpha', 0.5,'EdgeColor','none','HandleVisibility','off');
 
-legend('FontSize',12,'Location','northwest');
-xlabel('time relative to poke (s)','FontSize',20);
-ylabel('dF / F', 'FontSize',20);
-title('Cholinergic Response to Unrewarded Poke', 'FontSize',16);
-set(gca,'TitleHorizontalAlignment','left');
+ax = gca;
+ax.FontSize = 20;
+ax.LineWidth = 2;
+legend('FontSize',16,'Location','northwest');
+xlabel('time relative to poke (s)','FontSize',25);
+ylabel('\DeltaF/F', 'FontSize',25);
+title('Omission', 'FontSize',20);
+set(ax,'TitleHorizontalAlignment','left');
 xline(0, '--r', 'HandleVisibility', 'off');
+% ylim([-0.2 0.6]);
+xlim([-3 3]);
+yticks([-0.5 0 0.5])
 
 linkaxes()
 

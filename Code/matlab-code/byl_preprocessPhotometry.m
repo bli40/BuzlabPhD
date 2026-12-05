@@ -85,7 +85,7 @@ otherSyncChan = p.Results.otherSyncChan;
 %% Load data files
 switch source 
     case 'rbfmc'
-        datafiles = dir("*\*_*_*.csv");
+        datafiles = dir("*\*.csv");
         epochs = unique({datafiles.folder});
         channels = unique(split({datafiles.name},'_'));
         channels = channels(contains(channels, '.csv'));
